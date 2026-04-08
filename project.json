@@ -1,0 +1,24 @@
+{
+  "overview": "AI Thumbnail Generator is a dark-themed web app that creates AI-generated YouTube-style thumbnails. Users enter a video title, pick a category and visual style, then get a custom thumbnail they can download or share instantly.",
+  "features": [
+    "Home screen with Create Thumbnail CTA",
+    "Input form with title, category (Tech/News/Gaming/Motivation) and style (Bold/Clickbait/Dark/Viral) options",
+    "AI-powered thumbnail generation via external image API",
+    "Loading animation with spinner during generation",
+    "Result screen with generated thumbnail preview",
+    "One-tap download button for the generated image",
+    "Native share dialog support",
+    "Dark theme with YouTube-inspired modern UI",
+    "Responsive design for mobile and desktop"
+  ],
+  "category": "productivity",
+  "tags": [
+    "ai",
+    "thumbnail",
+    "youtube",
+    "image-generation",
+    "dark-theme",
+    "productivity"
+  ],
+  "last_updated": "2026-04-08T19:53:52.411Z"
+}

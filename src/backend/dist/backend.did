@@ -1,0 +1,74 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type Timestamp = int;
+type ThumbnailRequest = 
+ record {
+   category: Category;
+   style: Style;
+   title: text;
+ };
+type ThumbnailRecord = 
+ record {
+   category: Category;
+   createdAt: Timestamp;
+   id: ThumbnailId;
+   imageUrl: text;
+   style: Style;
+   title: text;
+ };
+type ThumbnailId = nat;
+type Style = 
+ variant {
+   bold;
+   clickbait;
+   dark;
+   viral;
+ };
+type GetResult = 
+ variant {
+   notFound;
+   ok: ThumbnailRecord;
+ };
+type GenerateResult = 
+ variant {
+   err: GenerateError;
+   ok: ThumbnailRecord;
+ };
+type GenerateError = 
+ variant {
+   apiError: text;
+   invalidInput: text;
+   timeout;
+ };
+type Category = 
+ variant {
+   gaming;
+   motivation;
+   news;
+   tech;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  generateThumbnail: (req: ThumbnailRequest) -> (GenerateResult);
+  getThumbnail: (id: ThumbnailId) -> (GetResult) query;
+  listThumbnails: () -> (vec ThumbnailRecord) query;
+}

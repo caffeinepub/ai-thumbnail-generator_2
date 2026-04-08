@@ -1,0 +1,34 @@
+// Version: 3.0.0
+type Category__936342486 = {#gaming; #motivation; #news; #tech};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Style__492416182 = {#bold; #clickbait; #dark; #viral};
+type ThumbnailId__298734852 = Nat;
+type ThumbnailRecord__1040392074 =
+  {
+    category : Category__936342486;
+    createdAt : Timestamp__301639476;
+    id : ThumbnailId__298734852;
+    imageUrl : Text;
+    style : Style__492416182;
+    title : Text
+  };
+type Timestamp__301639476 = Int;
+actor ({
+  stable var nextId : Nat;
+  in var replicateApiKey : Text;
+  stable thumbnails :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ThumbnailRecord__1040392074]];
+      var elementIndex : Nat__490723111
+    }
+}, {
+  stable var nextId : Nat;
+  stable thumbnails :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ThumbnailRecord__1040392074]];
+      var elementIndex : Nat__490723111
+    }
+}) ;
